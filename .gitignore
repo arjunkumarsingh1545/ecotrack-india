@@ -1,0 +1,9 @@
+dist/
+.ecotrack/
+node_modules/
+.env*
+*.db*
+*.sqlite*
+*.log
+*.zip
+.DS_Store
