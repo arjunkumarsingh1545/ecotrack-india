@@ -1,0 +1,92 @@
+{
+  "states": {
+    "file": {
+      "sha256": "3a760944dab3b3ff8f22daf8c2e0ee40812bb75e3120daa12d00b9935d3567fa",
+      "size": 2495,
+      "url": "https://ramseraph.github.io/opendata/lgd/data/states.3a760944dab3b3ff.parquet"
+    },
+    "observed_on": "2026-12-08",
+    "rows": 36,
+    "uploaded_at": "2026-12-08T07:30:25Z"
+  },
+  "districts": {
+    "file": {
+      "sha256": "8edd1bf95e5bfeec468c23075cc60360cab2b55d955a60e2e330462cfe84b97f",
+      "size": 10426,
+      "url": "https://ramseraph.github.io/opendata/lgd/data/districts.8edd1bf95e5bfeec.parquet"
+    },
+    "observed_on": "2026-12-08",
+    "rows": 790,
+    "uploaded_at": "2026-12-08T07:29:14Z"
+  },
+  "pri_local_bodies": {
+    "file": {
+      "sha256": "f5b0f63c2336e2c4ce92ea86ff28faff4a7f34a8dd1d4a0b8e6e627bf822a3e1",
+      "size": 3889043,
+      "url": "https://ramseraph.github.io/opendata/lgd/data/pri_local_bodies.f5b0f63c2336e2c4.parquet"
+    },
+    "observed_on": "2026-12-08",
+    "rows": 266342,
+    "uploaded_at": "2026-12-08T07:40:39Z"
+  },
+  "traditional_local_bodies": {
+    "file": {
+      "sha256": "433916155f248fa20cad8c08abd070ec5492fab5d2c0898433247514c768632e",
+      "size": 101829,
+      "url": "https://ramseraph.github.io/opendata/lgd/data/traditional_local_bodies.433916155f248fa2.parquet"
+    },
+    "observed_on": "2026-12-08",
+    "rows": 14163,
+    "uploaded_at": "2026-12-08T07:30:12Z"
+  },
+  "pincode_urban": {
+    "file": {
+      "sha256": "405b6052a3e7e700fbe631c31322bbdbe237fc76813952fd0f04296cc81ecf72",
+      "size": 66167,
+      "url": "https://ramseraph.github.io/opendata/lgd/data/pincode_urban.405b6052a3e7e700.parquet"
+    },
+    "observed_on": "2026-12-08",
+    "rows": 7307,
+    "uploaded_at": "2026-12-08T07:33:53Z"
+  },
+  "urban_local_bodies": {
+    "file": {
+      "sha256": "f9ab400403cba671f2a9d1b1f2ec80e84e5ed577b3c5824cd03ee94bbdd0d183",
+      "size": 93618,
+      "url": "https://ramseraph.github.io/opendata/lgd/data/urban_local_bodies.f9ab400403cba671.parquet"
+    },
+    "observed_on": "2026-12-08",
+    "rows": 5050,
+    "uploaded_at": "2026-12-08T07:33:40Z"
+  },
+  "gp_mapping": {
+    "file": {
+      "sha256": "81a4dd11a1a84aceea31fa3fbf13de1bdec87a2e286bc03f0e69452f49afccfe",
+      "size": 11132893,
+      "url": "https://ramseraph.github.io/opendata/lgd/data/gp_mapping.81a4dd11a1a84ace.parquet"
+    },
+    "observed_on": "2026-12-08",
+    "rows": 694995,
+    "uploaded_at": "2026-12-08T07:38:20Z"
+  },
+  "tlb_villages": {
+    "file": {
+      "sha256": "5df4f8e151173ba83f38b41a94d6da75b2f650103af5d19ccd6791a7555e8748",
+      "size": 10191413,
+      "url": "https://ramseraph.github.io/opendata/lgd/data/tlb_villages.5df4f8e151173ba8.parquet"
+    },
+    "observed_on": "2026-12-08",
+    "rows": 656601,
+    "uploaded_at": "2026-12-08T07:44:17Z"
+  },
+  "statewise_ulbs_coverage": {
+    "file": {
+      "sha256": "f93e3edfaf8f925ca3e770716c4379956953c8358a1f86d37c989c962dcd77f2",
+      "size": 489883,
+      "url": "https://ramseraph.github.io/opendata/lgd/data/statewise_ulbs_coverage.f93e3edfaf8f925c.parquet"
+    },
+    "observed_on": "2026-12-08",
+    "rows": 35416,
+    "uploaded_at": "2026-12-08T07:29:09Z"
+  }
+}
