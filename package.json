@@ -3,12 +3,20 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": {"node": ">=24"},
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
     "start": "node scripts/dev.mjs",
     "dev": "node scripts/dev.mjs",
     "validate": "node scripts/validate-artifact.mjs",
-    "test": "node scripts/build.mjs && node scripts/validate-artifact.mjs && node scripts/test.mjs && node scripts/http-test.mjs"
+    "test": "node scripts/build.mjs && node scripts/validate-artifact.mjs && node scripts/test.mjs && node scripts/http-test.mjs && node scripts/cloud-test.mjs"
+  },
+  "dependencies": {
+    "postgres": "^3.4.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.3.15"
   }
 }

@@ -35,16 +35,18 @@ async function login(req,env,x,now){
   const a=await db.prepare('SELECT * FROM admin_login WHERE id=1').first();
   if(!a){
    if(!x.setup||password.length<12)return fail('Create an admin password of at least 12 characters.');
+   if(!env.CLOUD||(env.ADMIN_SETUP_PASSWORD&&await hash(password)===await hash(env.ADMIN_SETUP_PASSWORD))){
    const salt=crypto.randomUUID();
    const result=await db.prepare('INSERT OR IGNORE INTO admin_login VALUES(1,?,?)').bind(salt,await verifier(env,password,salt)).run();
    if(result.meta.changes)scope='admin';
+   }
   }else if(!x.setup&&await verifier(env,password,a.salt)===a.verifier)scope='admin';
  }else if(/^LB-\d+$/.test(code)){
   const office=code.slice(3);
   if(await hash(password)===await hash(await officePass(env,office))&&await profile(db,office))scope=office;
  }
  if(!scope){
-  await db.prepare('INSERT INTO desk_attempts VALUES(?,1,?) ON CONFLICT(bucket) DO UPDATE SET attempts=CASE WHEN until_ms<? THEN 1 ELSE attempts+1 END,until_ms=CASE WHEN until_ms<? THEN excluded.until_ms ELSE until_ms END').bind(bucket,now+600000,now,now).run();
+  await db.prepare('INSERT INTO desk_attempts VALUES(?,1,?) ON CONFLICT(bucket) DO UPDATE SET attempts=CASE WHEN desk_attempts.until_ms<? THEN 1 ELSE desk_attempts.attempts+1 END,until_ms=CASE WHEN desk_attempts.until_ms<? THEN excluded.until_ms ELSE desk_attempts.until_ms END').bind(bucket,now+600000,now,now).run();
   return fail('Check the user ID and password.',401);
  }
  await db.prepare('DELETE FROM desk_attempts WHERE bucket=? OR until_ms<?').bind(bucket,now).run();
