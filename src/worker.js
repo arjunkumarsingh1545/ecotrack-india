@@ -26,8 +26,12 @@ async function handle(req,env){
  if(p==='/districts')return json(districts);
  if(p==='/directory'&&Object.hasOwn(directory,q.get('d')))return directoryResponse(q.get('d'));
  if(p==='/image'&&validId(q.get('key'))){
+  if(env.CLOUD){
+   const key=q.get('key'),expires=Number(q.get('expires')),sig=q.get('sig');
+   if(!Number.isSafeInteger(expires)||expires<Date.now()||expires>Date.now()+3600000||!sig||await hash(sig)!==await hash(await mac(env,'photo:'+key+':'+expires)))return fail('Image link expired or unavailable.',403);
+  }
   const image=await env.BUCKET.get(q.get('key'));
-  return image?new Response(image.body,{headers:{'content-type':'image/jpeg','x-content-type-options':'nosniff','cache-control':'private, max-age=3600'}}):fail('Missing image',404);
+  return image?new Response(image.body,{headers:{'content-type':'image/jpeg','x-content-type-options':'nosniff','cache-control':env.CLOUD?'private, no-store':'private, max-age=3600'}}):fail('Missing image',404);
  }
  const db=env.DB;
  if(p==='/desk-session')return json({user:await profile(db,await session(req,db)),setup:!(await db.prepare('SELECT id FROM admin_login WHERE id=1').first())});
@@ -43,7 +47,14 @@ async function handle(req,env){
   else if(mode==='office'&&/^\d+$/.test(code)){where=' WHERE authority=?';args=[code]}
   else if(mode!=='admin')return fail('Select a dashboard.');
   const stmt=db.prepare('SELECT '+fields+' FROM complaints'+where+' ORDER BY created DESC');
-  return json((await (args.length?stmt.bind(...args):stmt).all()).results);
+  const rows=(await (args.length?stmt.bind(...args):stmt).all()).results;
+  if(env.CLOUD){
+   const expires=Date.now()+3600000;
+   await Promise.all(rows.map(async r=>{
+    for(const k of ['photo','proof'])if(r[k])r[k+'Url']='/image?key='+r[k]+'&expires='+expires+'&sig='+await mac(env,'photo:'+r[k]+':'+expires);
+   }));
+  }
+  return json(rows);
  }
  if(req.method!=='POST'||req.headers.get('X-EcoTrack')!=='1'||(req.headers.get('origin')&&req.headers.get('origin')!==url.origin))return fail('Invalid request',403);
  const x=await req.json(),now=Date.now();
@@ -85,7 +96,7 @@ async function handle(req,env){
   r.status=x.action==='verify'?'Resolved':'In progress';r.feedback=clean(x.feedback,200);
   if(x.action==='reopen')r.proof='';
  }else return fail('Action unavailable. Refresh the dashboard.',409);
- const result=await db.prepare('UPDATE complaints SET category=?,authority=?,agency=?,kind=?,status=?,assignee=?,feedback=?,proof=?,updated=? WHERE id=? AND updated=?').bind(r.category,r.authority,r.agency,r.kind,r.status,r.assignee,r.feedback,r.proof,now,r.id,r.updated).run();
+ const result=await db.prepare('UPDATE complaints SET category=?,authority=?,agency=?,kind=?,status=?,assignee=?,feedback=?,proof=?,updated=? WHERE id=? AND updated=?').bind(r.category,r.authority,r.agency,r.kind,r.status,r.assignee,r.feedback,r.proof,Math.max(now,Number(r.updated)+1),r.id,r.updated).run();
  return result.meta.changes?json({status:r.status}):fail('Refresh and try again.',409);
 }
 export default {async fetch(req,env){try{return await handle(req,env)}catch(err){console.error(err.message);return fail('Could not save or load this information. Please retry.',500)}}};

@@ -1,0 +1,77 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "public",
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "dist/server/**",
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/districts",
+      "destination": "/api/index?__eco_path=districts"
+    },
+    {
+      "source": "/directory",
+      "destination": "/api/index?__eco_path=directory"
+    },
+    {
+      "source": "/image",
+      "destination": "/api/index?__eco_path=image"
+    },
+    {
+      "source": "/desk-session",
+      "destination": "/api/index?__eco_path=desk-session"
+    },
+    {
+      "source": "/summary",
+      "destination": "/api/index?__eco_path=summary"
+    },
+    {
+      "source": "/reports",
+      "destination": "/api/index?__eco_path=reports"
+    },
+    {
+      "source": "/desk-login",
+      "destination": "/api/index?__eco_path=desk-login"
+    },
+    {
+      "source": "/desk-credentials",
+      "destination": "/api/index?__eco_path=desk-credentials"
+    },
+    {
+      "source": "/desk-logout",
+      "destination": "/api/index?__eco_path=desk-logout"
+    },
+    {
+      "source": "/submit",
+      "destination": "/api/index?__eco_path=submit"
+    },
+    {
+      "source": "/update",
+      "destination": "/api/index?__eco_path=update"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
+      ]
+    }
+  ]
+}

@@ -170,7 +170,7 @@ function card(r){
  return `<article><div class="line"><small>#${id} · ${new Date(r.created).toLocaleDateString('en-IN')}</small><b class="badge">${r.status}</b></div><h3>${esc(r.category)}</h3>
  <b>${esc(r.address)}</b><p>${esc(r.details)}</p><p>${esc(districts[r.district].slice(0,2).reverse().join(', '))}</p>${r.kind!=='R'&&page!=='office'?link(r):esc(r.agency)}
  ${r.assignee?'<p>Assigned to '+esc(r.assignee)+'</p>':''}${r.feedback?'<p>Feedback · '+esc(r.feedback)+'</p>':''}
- <div>${['photo','proof'].map(k=>r[k]?`<a class="photo" href="/image?key=${r[k]}" target="_blank"><img loading="lazy" alt="${k}" src="/image?key=${r[k]}">${k==='photo'?'Before':'After'}</a>`:'').join('')}</div>
+ <div>${['photo','proof'].map(k=>r[k]?`<a class="photo" href="${esc(r[k+'Url']||'/image?key='+r[k])}" target="_blank"><img loading="lazy" alt="${k}" src="${esc(r[k+'Url']||'/image?key='+r[k])}">${k==='photo'?'Before':'After'}</a>`:'').join('')}</div>
  <form data-id="${r.id}">${controls}</form></article>`;
 }
 $('dashboard').onchange=e=>{
